@@ -1,0 +1,67 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# AI model weights
+*.pt
+*.pth
+*.onnx
+*.engine
+*.ckpt
+
+# Datasets and sensitive data
+Data/datasets/**
+!Data/datasets/.gitkeep
+Data/storage/**
+!Data/storage/.gitkeep
+Data/annotations/**
+!Data/annotations/.gitkeep
+Memory/known_persons/**
+!Memory/known_persons/.gitkeep
+Memory/target_history/**
+!Memory/target_history/.gitkeep
+Memory/database/**
+!Memory/database/.gitkeep
+
+# Local mission recordings
+recordings/
+captures/
+*.db
+*.sqlite
+*.sqlite3
+
+# ROS 2
+build/
+install/
+log/
+*.bag
+*.db3
+*.mcap
+
+# Frontend
+node_modules/
+dist/
+.next/
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
