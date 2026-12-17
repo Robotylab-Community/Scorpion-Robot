@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="366" viewBox="0 0 1080 366" role="img" aria-labelledby="name desc">
+<title id="name">Scorpion robot · System design</title>
+<desc id="desc">An illustrative camera scan tracks a marker, the two tripod support groups alternate, and a sample telemetry trace scrolls. This is a design demonstration.</desc>
+<defs>
+  <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#25262f" stroke-width="1" fill="none"/></pattern>
+  <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffca30" stop-opacity="0"/><stop offset="1" stop-color="#ffca30" stop-opacity=".24"/></linearGradient>
+  <clipPath id="scope"><rect x="61" y="96" width="252" height="140"/></clipPath>
+  <clipPath id="trace"><rect x="767" y="96" width="252" height="140"/></clipPath>
+</defs>
+<style>
+ text{font-family:ui-monospace,Consolas,monospace;fill:#f8f8f9;text-anchor:middle}
+ .head{font-size:19px;font-weight:700;letter-spacing:2px}
+ .small{font-size:14px;letter-spacing:1.4px;fill:#bfc0cc}
+ .gold{fill:#ffca30}.line{fill:none;stroke:#ffca30;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .scan{animation:scan 3.6s linear infinite}.target{animation:drift 7.2s ease-in-out infinite}
+ .left,.right{animation:step 2.6s ease-in-out infinite}.right{animation-delay:-1.3s;opacity:.28}
+ .wave{animation:flow 4.8s linear infinite}.pulse{animation:pulse 2.4s ease-in-out infinite}
+ .packets{animation:data 4s linear infinite}
+ @keyframes scan{from{transform:translateY(-5px)}to{transform:translateY(183px)}}
+ @keyframes drift{0%,100%{transform:translate(-47px,14px)}50%{transform:translate(48px,-13px)}}
+ @keyframes step{0%,40%,100%{opacity:1}50%,90%{opacity:.19}}
+ @keyframes flow{to{transform:translateX(-252px)}}
+ @keyframes pulse{0%,100%{opacity:.38}50%{opacity:1}}
+ @keyframes data{to{stroke-dashoffset:-176}}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}.scan{transform:translateY(85px)}}
+</style>
+<rect width="1080" height="366" rx="22" fill="#08080d"/>
+<path d="M363 39V291M717 39V291" stroke="#34343c"/>
+<g class="head">
+ <text x="187" y="55"><tspan class="gold">01</tspan>  VISION</text>
+ <text x="540" y="55"><tspan class="gold">02</tspan>  MOTION</text>
+ <text x="893" y="55"><tspan class="gold">03</tspan>  TELEMETRY</text>
+</g>
+<g fill="url(#grid)"><rect x="61" y="96" width="252" height="140"/><rect x="767" y="96" width="252" height="140"/></g>
+<path class="line" d="M61 119V96H84M290 96H313V119M313 213V236H290M84 236H61V213"/>
+<g clip-path="url(#scope)">
+ <path d="M61 166H313M187 96V236" stroke="#81818b" stroke-dasharray="4 6"/>
+ <g class="target">
+  <rect x="153" y="135" width="68" height="62" rx="5" fill="#ffca30" fill-opacity=".06" stroke="#ffca30" stroke-width="2"/>
+  <path d="M187 147L204 157V176L187 186L170 176V157Z" fill="#ffca30" fill-opacity=".15" stroke="#ffca30"/>
+  <circle cx="187" cy="166" r="4" fill="#fff"/>
+ </g>
+ <g class="scan"><rect x="61" y="52" width="252" height="44" fill="url(#light)"/><path d="M61 96H313" stroke="#ffda67" stroke-width="2"/></g>
+</g>
+<g fill="none" stroke="#393a45"><circle cx="540" cy="166" r="87" stroke-dasharray="2 6"/><circle cx="540" cy="166" r="74"/></g>
+<path d="M470 114L540 138 610 114M444 166H636M470 218L540 194 610 218" stroke="#505261" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g class="left"><path class="line" d="M470 114L636 166 470 218Z" fill-opacity=".06" style="fill:#ffca30"/><g class="gold"><circle cx="470" cy="114" r="8"/><circle cx="636" cy="166" r="8"/><circle cx="470" cy="218" r="8"/></g></g>
+<g class="right"><path d="M610 114L444 166 610 218Z" fill="#fff" fill-opacity=".055" stroke="#fff" stroke-width="2"/><g fill="#fff"><circle cx="610" cy="114" r="8"/><circle cx="444" cy="166" r="8"/><circle cx="610" cy="218" r="8"/></g></g>
+<rect x="518" y="119" width="44" height="94" rx="15" fill="#14151c" stroke="#d3d5df" stroke-width="2"/>
+<path d="M519 148H561M519 166H561M519 184H561" stroke="#676977" stroke-width="2"/>
+<path class="line" d="M533 136L540 129 547 136"/>
+<g clip-path="url(#trace)">
+ <path d="M767 166H1019" stroke="#898a96" stroke-dasharray="3 5"/>
+ <g class="wave">
+ <g transform="translate(0 0)"><path class="line" d="M767 158C791 158 801 118 829 118S875 200 893 200S928 136 951 136S986 158 1019 158"/><path d="M767 184L792 184 808 160 827 177 854 177 870 205 885 184 908 184 937 160 963 193 980 184 1019 184" fill="none" stroke="#aaaebd" stroke-width="1.6"/></g>
+<g transform="translate(252 0)"><path class="line" d="M767 158C791 158 801 118 829 118S875 200 893 200S928 136 951 136S986 158 1019 158"/><path d="M767 184L792 184 808 160 827 177 854 177 870 205 885 184 908 184 937 160 963 193 980 184 1019 184" fill="none" stroke="#aaaebd" stroke-width="1.6"/></g>
+ </g>
+ <path class="pulse" d="M945 96V236" stroke="#ffca30" stroke-width="2"/>
+</g>
+<g class="small"><text x="187" y="278">MARKER TRACKING</text><text x="540" y="278"><tspan class="gold left">A</tspan> / <tspan class="right">B</tspan>  TRIPOD GAIT</text><text x="893" y="278">SAMPLE SIGNALS</text></g>
+<path d="M44 315H1036" stroke="#34343c"/><path d="M44 315H1036" stroke="#ffca30" stroke-width="2" stroke-dasharray="16 160" class="packets"/>
+<text x="540" y="346" class="small">ROBOTYLAB   /   SCORPION   /   DESIGN PREVIEW</text>
+</svg>
