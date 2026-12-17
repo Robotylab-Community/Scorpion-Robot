@@ -1,0 +1,188 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Scorpion Robot | RobotyLab</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;background:#08080d;color:#f8f8f9;font-family:system-ui,sans-serif}canvas{width:100%;height:auto;display:block}footer{padding:14px 3%;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid #2b2c31}button,a{font:600 13px system-ui;display:inline-block;cursor:pointer;padding:10px 14px;border-radius:7px;color:#eee;border:1px solid #45464b;background:#17181e;text-decoration:none}a{background:#ffca30;border-color:#ffca30;color:#151516}input{accent-color:#ffca30;min-width:80px;flex:1}span{color:#a1a5b0;font:12px system-ui}#stage{position:relative}canvas{cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}.hit{position:absolute;top:63%;left:3%;width:9%;height:21%;background:transparent;border:1px solid transparent;padding:0}.hit:hover,.hit:focus-visible,.hit[aria-pressed=true]{background:#ffcb2614;border-color:#ffc329}#panel{padding:14px 3%;font:14px/1.5 system-ui;color:#ccc;border-top:1px solid #34343c}#panel b{color:#ffca30;letter-spacing:1px;margin-right:10px}footer{gap:8px}#viewer{background:none;color:#ffc534;border-color:#66551a}#pause{min-width:70px}a,button{font-size:12px}button:hover,a:hover{filter:brightness(1.2)}@media(max-width:560px){footer{padding:12px}#note{min-width:48px}#panel{font-size:12px}}</style><div id="stage"><canvas width="1000" height="422" aria-label="Scorpion robot. Drag to rotate or use the angle slider."></canvas><button class="hit" data-mode="0" aria-label="Vision"></button><button class="hit" style="left:14.9%" data-mode="1" aria-label="Motion"></button><button class="hit" style="left:26.8%" data-mode="2" aria-label="Simulation"></button></div><div id="panel" aria-live="polite"><b>EXPLORE</b> Drag the robot to rotate it, or select Vision, Motion or Simulation.</div><footer><button id="pause">Pause</button><input type="range" min="0" max="119" value="0" id="angle" aria-label="Rotation angle"><span id="note">0°</span><a role="button" tabindex="0" id="save">Export GIF</a><a id="viewer" download="scorpion-viewer.html">Save viewer</a></footer><script>const W=1000,H=422,X=684,Y=270,S=52,T=Math.PI*2,{cos,sin,sqrt,min,max,abs,round,floor}=Math;
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],unit=a=>mul(a,1/(Math.hypot(...a)||1)),z=[0,0,1];
+const faces=[];
+function tri(a,b,c,m){faces.push([a,b,c,unit(cross(sub(b,a),sub(c,a))),m])}
+function loft(rings,m){
+ let n=rings[0].length;
+ for(let i=1;i<rings.length;i++)for(let j=0;j<n;j++){
+  let k=(j+1)%n,a=rings[i-1],b=rings[i];tri(a[j],a[k],b[k],m);tri(a[j],b[k],b[j],m)
+ }
+ for(let j=1;j<n-1;j++){let a=rings[0],b=rings[rings.length-1];tri(a[0],a[j+1],a[j],m);tri(b[0],b[j],b[j+1],m)}
+}
+function beam(a,b,w,h,m,r=.03,n=0){
+ let d=unit(sub(b,a)),u=abs(d[2])>.999?[0,1,0]:unit(cross(z,d)),v=cross(d,u);
+ r=min(r,w*.45,h*.45);let t=w/2,l=h/2;
+ let p=n?Array.from({length:n},(_,i)=>[t*cos(i*T/n),l*sin(i*T/n)]):[[-t+r,-l],[t-r,-l],[t,-l+r],[t,l-r],[t-r,l],[-t+r,l],[-t,l-r],[-t,-l+r]];
+ loft([a,b].map(o=>p.map(([x,y])=>add(o,add(mul(u,x),mul(v,y))))),m)
+}
+function box(x,y,h,a,b,c,m,r=.025){beam([x-a/2,y,h],[x+a/2,y,h],b,c,m,r)}
+function rod(a,b,d,m,n=10){beam(a,b,d,d,m,0,n)}
+function bolt(x,y,h,d=.075){rod([x,y,h-.015],[x,y,h+.025],d,32,8);box(x,y,h+.027,d*.75,.015,.005,9)}
+const white=216,silver=154,black=26;
+box(0,0,.9,4.7,1.65,.67,black,.14);
+box(0,0,.63,4.44,1.72,.14,53);
+for(let s of [-1,1]){
+ box(0,s*.82,.95,4.6,.08,.1,75);
+ for(let i=-1;i<=1;i++){
+ let x=i*1.57;
+ box(x,.97*s,1,1.02,.53,.73,19,.09);
+ box(x,1.71*s,1.05,.68,1.51,.56,34,.1);
+ box(x,1.81*s,1.33,.61,1.64,.07,white);
+ for(let t of [1.38,2.13]){box(x,t*s,1.37,.49,.61,.055,58);box(x,t*s,1.4,.42,.54,.03,15)}
+ for(let xx of [-.34,.34])box(x+xx,s*1.87,1.17,.055,1.54,.39,22);
+ box(x,2.57*s,.73,.83,.66,1.22,22,.16);
+ box(x,s*2.56,.14,.75,.52,.25,13,.08);
+ let profile=[[2.28,1.39],[2.82,1.39],[2.96,1.26],[3.02,.98],[2.99,.67],[2.82,.32],[2.68,.19],[2.44,.26],[2.29,.61]];
+ loft([-.44,.44].map(q=>profile.map(([y,h])=>[x+q,y*s,h])),214);
+ box(x,2.56*s,1.405,.65,.42,.035,33);
+ for(let t of [-1,1]){rod([x+t*.43,s*2.57,1.12],[x+t*.46,s*2.57,1.12],.13,67);bolt(x+t*.35,2.7*s,1.4)}
+ }
+}
+for(let i=0;i<5;i++){
+ let x=-1.94+.97*i;
+ let ring=(a,r)=>{let v=[];for(let j=0;j<=12;j++){let y=j/6-1;v.push([a,.94*y*r,1.36+.31*(1-y*y)])}return v.concat([[a,.94*r,1.23],[a,-.94*r,1.23]])};
+ loft([ring(x-.467,i===0?.65:1),ring(x-.34,i===0?.87:1),ring(x+.34,i===4?.87:1),ring(x+.467,i===4?.65:1)],white);
+ box(x,0,1.669,.88,.02,.01,71);
+ for(let s of [-1,1])bolt(x+.18,.36*s,1.628,.09)
+}
+for(let s of [-1,1]){
+ let base=[2.28,.53*s,.94],tip=[3.24,1.23*s,.94],d=unit([1,s*.39,0]),e=[-d[1]*s,d[0]*s,0];
+ let at=(a,b=0,h=0)=>add(tip,add(mul(d,a),add(mul(e,b),[0,0,h])));
+ beam(base,tip,.58,.42,white,.06);beam(at(-.46),at(.19),.72,.46,23);
+ beam(at(-.53,0,.25),at(.12,0,.25),.74,.1,white);
+ rod(at(.12,0,.2),at(.12,0,.3),.73,white,18);
+ for(let j of [-1,1]){let p=at(.16,.17*j,.31);bolt(...p);
+ let prev=at(.08,j*.21,.08);
+ for(let k=1;k<=9;k++){
+ let t=k/9,q=at(.08+1.38*t,j*(.21*(1-t)+.25*sin(t*3.06)+.04),.08);
+ beam(prev,q,.19-.105*t,.17,white);beam(add(prev,[0,0,.089]),add(q,[0,0,.089]),.036,.012,91,.004);
+ if(k>1&&k<8)beam(q,add(q,mul(e,-j*.13)),.067,.09,silver);
+ prev=q
+ }
+ }
+}
+box(-2.5,0,1.31,.41,.97,.32,white);box(-2.57,0,1.79,.36,.58,.91,24);for(let j of [-1,1])beam([-2.67,j*.32,1.37],[-2.75,j*.32,2.38],.12,.32,white);
+const path=[[-2.75,0,2.32],[-2.76,0,2.75],[-2.62,0,3.16],[-2.34,0,3.51],[-1.99,0,3.75],[-1.56,0,3.83],[-1.14,0,3.8],[-.74,0,3.64],[-.42,0,3.37],[-.24,0,3.04]];
+for(let i=1;i<path.length;i++){
+ let a=path[i-1],b=path[i],d=unit(sub(b,a)),w=.47-i*.014;
+ beam(a,b,w*.8,w*.73,27);beam(add(a,mul(d,.035)),add(b,mul(d,-.03)),w,w*.98,white,.1);
+ rod(add(a,[0,-w*.51,0]),add(a,[0,w*.51,0]),.245,white);rod(add(a,[0,-w*.54,0]),add(a,[0,w*.54,0]),.089,68,8)
+}
+let p=path[path.length-1];for(let i=1;i<=8;i++){let t=i/8,q=[-.24+.22*sin(2.85*t),0,3.04-.83*t];rod(p,q,.191*(1-t)+.02,white);p=q}
+
+const pal=Array.from({length:256},(_,i)=>i<192?[i*1.33,i*1.33,i*1.33+max(0,5-i/16)].map(round):[min(255,(i-192)*5),round((i-192)*3.24),round((i-192)*.58)]);
+const bg=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let r=Math.hypot(x-X,(y-Y)*1.94);bg[y*W+x]=floor(6+9*Math.exp(-r*r/63000))+(x%18===0&&y%18===0?10:0)}
+function dot(x,y,c){if(x>=0&&y>=0&&x<W&&y<H)bg[round(y)*W+round(x)]=c}
+function line(x,y,u,v,c=251,w=1){
+ let n=Math.ceil(Math.hypot(u-x,v-y))||1;
+ for(let i=0;i<=n;i++)for(let a=0;a<w;a++)for(let b=0;b<w;b++)dot(x+(u-x)*i/n+a,y+(v-y)*i/n+b,c)
+}
+function arc(x,y,r,s,c,a=0,b=T,w=1){let n=Math.ceil((b-a)*r*1.3);for(let i=0;i<n;i++){let t=a+(b-a)*i/n;line(x+r*cos(t),y+s*sin(t),x+r*cos(t+(b-a)/n),y+s*sin(t+(b-a)/n),c,w)}}
+arc(X,Y,260,132,220);arc(X,Y,271,138,202);
+for(let i=0;i<120;i++){let t=i*T/120,r=i%10===0?282:269;line(X+263*cos(t),Y+134*sin(t),X+r*cos(t),Y+r*.51*sin(t),i%10===0?250:213)}
+const font={A:'0e11111f111111',B:'1e11111e11111e',C:'0f10101010100f',D:'1e11111111111e',E:'1f10101e10101f',F:'1f10101e101010',G:'0f10101711110f',H:'1111111f111111',I:'0e04040404040e',J:'0702020212120c',K:'11121418141211',L:'1010101010101f',M:'111b1515111111',N:'11191515131111',O:'0e11111111110e',P:'1e11111e101010',Q:'0e11111115120d',R:'1e11111e141211',S:'0f10100e01011e',T:'1f040404040404',U:'1111111111110e',V:'11111111110a04',W:'1111111515150a',X:'11110a040a1111',Y:'11110a04040404',Z:'1f01020408101f','3':'1e01010e01011e','6':'0e10101e11110e','0':'0e11131519110e'};
+function word(str,x,y,w,h,k,c){
+ for(let ch of str){let pat=font[ch];if(pat)for(let j=0;j<7;j++)for(let i=0;i<5;i++)if(parseInt(pat.slice(j*2,j*2+2),16)&(16>>i))for(let v=0;v<h;v++)for(let u=0;u<w;u++)dot(x+i*w+u,y+j*h+v,c);x+=k}
+}
+word('ROBOTYLAB',42,100,2,2,22,252);word('SCORPION',40,139,7,7,43,185);word('ROBOT',43,210,3,3,34,252);
+line(43,252,370,252,31);line(43,252,99,252,251);
+for(let i=0;i<3;i++){
+ let x=75+i*119,y=297;
+ let a=[[-24,-16],[-16,-24],[16,-24],[24,-16],[24,16],[16,24],[-16,24],[-24,16],[-24,-16]];
+ for(let j=1;j<a.length;j++)line(x+a[j-1][0],y+a[j-1][1],x+a[j][0],y+a[j][1],230);
+ if(i===0){arc(x,y,15,15,250,0,T,2);for(let j=0;j<6;j++){let t=j*T/6;line(x+15*cos(t),y+15*sin(t),x+7*cos(t+1.55),y+7*sin(t+1.55),250,2)}}
+ if(i===1){for(let j of [-1,1]){arc(x+j*9,y-j*9,6,6,250,0,T,2);line(x-9+j*4,y+9+j*4,x+9+j*4,y-9+j*4,250,2)}}
+ if(i===2)for(let j=0;j<6;j++){let t=T*j/6+T/4;line(x+16*cos(t),y+16*sin(t),x+16*cos(t+T/6),y+16*sin(t+T/6),250,2);if(!(j%2))line(x,y,x+16*cos(t),y+16*sin(t),250,2)}
+ let name=['VISION','MOTION','SIMULATION'][i];word(name,x-name.length*4+1,336,1,1,8,151)
+}
+word('360',891,79,2,2,14,252);arc(936,80,3,3,252);arc(912,98,31,6,250,-.5,3.6);line(942,100,935,96);line(942,100,937,105);
+const depth=new Float32Array(W*H*4);
+function render(t){
+ let buf=bg.slice(),u=cos(t),v=sin(t),q=.515,h=sqrt(1-q*q);depth.fill(-1e4);
+ function project([x,y,z]){x-=.47;let b=x*v+y*u;return [X+(x*u-y*v)*S,Y+(b*q-z*h)*S,b*h+z*q]}
+ for(let s of [-1,1])for(let i=-1;i<=1;i++){let [x,y]=project([i*1.57,2.56*s,0]);for(let j=-18;j<=18;j++)for(let k=-35;k<=35;k++){let p=round(y+j)*W+round(x+k);if(buf[p]<192)buf[p]*=min(1,.15+j*j/330+k*k/1225)}}
+ const raw=new Uint8Array(W*H*4);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let p=y*W*4+2*x,v=buf[y*W+x];raw[p]=raw[p+1]=raw[p+2*W]=raw[p+2*W+1]=v}
+ { const W=2000,H=844,buf=raw,proj=a=>{let [x,y,d]=project(a);return [2*x,2*y,d]};
+ for(let [a,b,c,n,m] of faces){
+ let A=proj(a),B=proj(b),C=proj(c),dx=B[0]-A[0],dy=B[1]-A[1],ex=C[0]-A[0],ey=C[1]-A[1],det=dx*ey-dy*ex;
+ if(abs(det)<.0001)continue;
+ let x0=max(0,Math.ceil(min(A[0],B[0],C[0]))),x1=min(W-1,floor(max(A[0],B[0],C[0]))),y0=max(0,Math.ceil(min(A[1],B[1],C[1]))),y1=min(H-1,floor(max(A[1],B[1],C[1])));
+ let nx=n[0]*u-n[1]*v,ny=n[0]*v+n[1]*u,nz=n[2];if(ny*h+nz*q<0){nx=-nx;ny=-ny;nz=-nz}
+ let light=max(0,-.43*nx+.27*ny+.86*nz),spec=Math.pow(max(0,-.22*nx+.62*ny+.75*nz),18),rim=Math.pow(max(0,.84*nx-.41*ny+.36*nz),6);
+ let col=min(191,round((m*(.54+.6*light)+spec*37+rim*25)/1.33));if(rim>.68)col=232;
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+ let k=x-A[0],l=y-A[1],i=(k*ey-l*ex)/det,j=(dx*l-dy*k)/det;
+ if(i<-.00001||j<-.00001||i+j>1.00001)continue;
+ let p=y*W+x,z=A[2]+(B[2]-A[2])*i+(C[2]-A[2])*j;
+ if(z>depth[p]){buf[p]=col;depth[p]=z}
+ }
+ }
+ for(let y=1;y<H-1;y++)for(let x=780;x<W-1;x++){let p=y*W+x,d=depth[p];if(d>-1e3 && (d-depth[p-1]>.155||d-depth[p-W]>.16||d-depth[p+1]>.22||d-depth[p+W]>.24))buf[p]=floor(buf[p]*.54)}
+ }
+ for(let y=0;y<H;y++)for(let x=390;x<W;x++){let p=4*y*W+2*x,a=raw[p],b=raw[p+1],c=raw[p+W*2],d=raw[p+W*2+1];buf[y*W+x]=(max(a,b,c,d)>=192?max(a,b,c,d):(a+b+c+d+2)>>2)}
+ return buf
+}
+function gif(frames,fn){
+ let data=[],put=(...a)=>{for(let b of a)data.push(b&255)},word=n=>put(n,n>>8),str=s=>put(...s.split('').map(c=>c.charCodeAt(0)));
+ str('GIF89a');word(W);word(H);put(247,0,0);for(let c of pal)put(...c);
+ put(33,255,11);str('NETSCAPE2.0');put(3,1,0,0,0);
+ for(let f=0;f<frames;f++){
+ let pixels=fn(f),sx=f?390:0,sw=f?610:W;
+ put(33,249,4,4,6,0,0,0,44);word(sx);word(0);word(sw);word(H);put(0,8);
+ let table=new Map(),width=9,next=258,acc=0,bits=0,bytes=[];
+ function write(v){acc|=v<<bits;bits+=width;while(bits>=8){bytes.push(acc&255);acc>>>=8;bits-=8}}
+ write(256);let prev=-1;
+ for(let y=0;y<H;y++)for(let x=sx;x<W;x++){
+ let v=pixels[y*W+x];if(prev<0){prev=v;continue}
+ let key=prev*256+v,q=table.get(key);
+ if(q!==undefined){prev=q;continue}write(prev);
+ if(next===(1<<width)&&width<12)width++;
+ if(next<4096)table.set(key,next++);else{write(256);table.clear();next=258;width=9}
+ prev=v;
+ }
+ write(prev);if(next===(1<<width)&&width<12)width++;write(257);if(bits)bytes.push(acc&255);
+ for(let k=0;k<bytes.length;k+=255)put(min(255,bytes.length-k),...bytes.slice(k,k+255));put(0)
+ }
+ put(59);return new Uint8Array(data)
+}
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext("2d"),P=ctx.createImageData(W,H),slider=document.getElementById("angle"),btn=document.getElementById("pause"),link=document.getElementById("save"),note=document.getElementById('note');
+const colors=Uint32Array.from(pal,([r,g,b])=>0xff000000|(b<<16)|(g<<8)|r),target=new Uint32Array(P.data.buffer),frames=new Array(120);
+let index=0,playing=true;
+function frame(i){return frames[i]||(frames[i]=render(.74+i*T/120))}
+function draw(i){
+ let b=frame(i);for(let j=0;j<b.length;j++)target[j]=colors[b[j]];
+ ctx.putImageData(P,0,0);slider.value=i;note.textContent=(i*3)+'°'
+}
+function state(s){playing=s;btn.textContent=s?'Pause':'Play'}
+slider.oninput=()=>{state(false);index=+slider.value;draw(index)};
+btn.onclick=()=>state(!playing);
+let before=0;
+function tick(now){if(playing&&now-before>=58){before=now;index=(index+1)%120;draw(index)}requestAnimationFrame(tick)}
+draw(0);requestAnimationFrame(tick);
+let drag=null;
+function angle(i){index=((i%120)+120)%120;state(false);draw(index)}
+canvas.onpointerdown=e=>{drag=[e.clientX,index];state(false);canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag)angle(drag[1]+Math.round((e.clientX-drag[0])*135/canvas.clientWidth))};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>drag=null;
+const topics=[
+['VISION','The Flutter prototype plays a sample video. The planned camera pipeline will report the location and confidence of each detection.',16],
+['MOTION','Three legs on each side support the chassis. The front pincers sit on separate arms. This view shows the joint layout.',106],
+['SIMULATION','The Flutter dashboard uses simulated telemetry. The Gazebo milestone is to check joint limits and test movement before assembly.',78]];
+const hits=document.querySelectorAll('.hit');
+for(let hit of hits)hit.onclick=()=>{let topic=topics[+hit.dataset.mode];for(let h of hits)h.setAttribute('aria-pressed',String(h===hit));document.getElementById('panel').innerHTML='<b>'+topic[0]+'</b>'+topic[1];angle(topic[2])};
+const viewer=document.getElementById('viewer');
+const plain='<!doctype html>'+document.documentElement.outerHTML;
+viewer.href=URL.createObjectURL(new Blob([plain],{type:'text/html;charset=utf-8'}));
+link.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();link.click()}};
+let fileURL;
+link.onclick=async function(){
+ if(fileURL)return true;
+ if(link.dataset.busy)return false;
+ link.dataset.busy='1';let active=playing;state(false);
+ try{
+ for(let i=0;i<120;i++){frame(i);if(i%4===0){link.textContent='Rendering '+Math.floor(100*i/120)+'%';await new Promise(r=>setTimeout(r,5))}}
+ let bytes=gif(120,frame);fileURL=URL.createObjectURL(new Blob([bytes],{type:"image/gif"}));
+ link.href=fileURL;link.download='scorpion-360.gif';link.textContent="Save GIF ↓";note.textContent="Ready · "+(bytes.length/1000000).toFixed(1)+" MB";
+ }catch(e){note.textContent="Export failed";link.textContent="Retry"}
+ delete link.dataset.busy;state(active)
+};</script></html>
