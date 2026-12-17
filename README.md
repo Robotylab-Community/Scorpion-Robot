@@ -87,28 +87,24 @@ and intelligent robotic control through a modular software architecture.
 
 <table align="center">
 <tr>
-
 <td align="center" width="210">
 <h1>06</h1>
 <b>ARTICULATED LEGS</b>
 <br>
 <sub>Hexapod locomotion</sub>
 </td>
-
 <td align="center" width="210">
 <h1>02</h1>
 <b>MECHANICAL PINCERS</b>
 <br>
 <sub>Object manipulation</sub>
 </td>
-
 <td align="center" width="210">
 <h1>01</h1>
 <b>SEGMENTED TAIL</b>
 <br>
 <sub>Articulated structure</sub>
 </td>
-
 </tr>
 </table>
 
@@ -668,7 +664,6 @@ obstacle avoidance and autonomous navigation.
 <th align="center">Subsystem</th>
 <th align="center">Repository Modules</th>
 </tr>
-
 <tr>
 <td align="center"><b>Perception</b></td>
 <td align="center">
@@ -677,7 +672,6 @@ obstacle avoidance and autonomous navigation.
 <a href="./Audio/">Audio</a>
 </td>
 </tr>
-
 <tr>
 <td align="center"><b>Locomotion</b></td>
 <td align="center">
@@ -685,7 +679,6 @@ obstacle avoidance and autonomous navigation.
 <a href="./MotionControl/">Motion Control</a>
 </td>
 </tr>
-
 <tr>
 <td align="center"><b>Simulation</b></td>
 <td align="center">
@@ -693,7 +686,6 @@ obstacle avoidance and autonomous navigation.
 <a href="./Hardware/">Hardware</a>
 </td>
 </tr>
-
 <tr>
 <td align="center"><b>Navigation</b></td>
 <td align="center">
@@ -702,7 +694,6 @@ obstacle avoidance and autonomous navigation.
 <a href="./MissionManager/">Mission Manager</a>
 </td>
 </tr>
-
 <tr>
 <td align="center"><b>Interface</b></td>
 <td align="center">
@@ -710,7 +701,6 @@ obstacle avoidance and autonomous navigation.
 <a href="./Communication/">Communication</a>
 </td>
 </tr>
-
 <tr>
 <td align="center"><b>Data Management</b></td>
 <td align="center">
@@ -719,7 +709,6 @@ obstacle avoidance and autonomous navigation.
 <a href="./Config/">Configuration</a>
 </td>
 </tr>
-
 <tr>
 <td align="center"><b>Development</b></td>
 <td align="center">
@@ -728,7 +717,6 @@ obstacle avoidance and autonomous navigation.
 <a href="./Documentation/">Documentation</a>
 </td>
 </tr>
-
 </table>
 
 <br><br>
@@ -814,49 +802,41 @@ Open a pull request with a technical description and testing results.
 <th align="center">Milestone</th>
 <th align="center">Stage</th>
 </tr>
-
 <tr>
 <td align="center">01</td>
 <td align="center">Project Architecture</td>
 <td align="center"><img src="https://img.shields.io/badge/ESTABLISHED-FFCA30?style=flat-square"></td>
 </tr>
-
 <tr>
 <td align="center">02</td>
 <td align="center">Mechanical Design</td>
 <td align="center"><img src="https://img.shields.io/badge/INITIAL_DESIGN-FFCA30?style=flat-square"></td>
 </tr>
-
 <tr>
 <td align="center">03</td>
 <td align="center">Control Dashboard</td>
 <td align="center"><img src="https://img.shields.io/badge/PROTOTYPE-FFCA30?style=flat-square"></td>
 </tr>
-
 <tr>
 <td align="center">04</td>
 <td align="center">AI and Kinematics</td>
 <td align="center"><img src="https://img.shields.io/badge/PLANNED-17181E?style=flat-square"></td>
 </tr>
-
 <tr>
 <td align="center">05</td>
 <td align="center">Gazebo Integration</td>
 <td align="center"><img src="https://img.shields.io/badge/PLANNED-17181E?style=flat-square"></td>
 </tr>
-
 <tr>
 <td align="center">06</td>
 <td align="center">Hardware Assembly</td>
 <td align="center"><img src="https://img.shields.io/badge/PLANNED-17181E?style=flat-square"></td>
 </tr>
-
 <tr>
 <td align="center">07</td>
 <td align="center">Autonomous Navigation</td>
 <td align="center"><img src="https://img.shields.io/badge/PLANNED-17181E?style=flat-square"></td>
 </tr>
-
 </table>
 
 <br><br>
@@ -865,77 +845,65 @@ Open a pull request with a technical description and testing results.
 
 <a name="team"></a>
 
-<h2 align="center">◈ &nbsp; 08 &nbsp; / &nbsp; PROJECT TEAM</h2>
+<h2 align="center">◈ &nbsp; 08 &nbsp; / &nbsp; TEAM</h2>
 
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=600&size=19&duration=3500&pause=1500&color=FFCA30&center=true&vCenter=true&width=650&lines=ROBOTYLAB+COMMUNITY;MEET+THE+ENGINEERING+TEAM" width="80%">
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=600&size=18&duration=3500&pause=1500&color=FFCA30&center=true&vCenter=true&width=650&lines=ROBOTYLAB+COMMUNITY;MEET+THE+ENGINEERING+TEAM" width="75%">
 
 <br><br>
 
-<p align="center">
+<table align="center">
+<tr>
 
+<td align="center" width="105">
 <a href="https://github.com/Zeynahalill">
-<img src="https://wsrv.nl/?url=github.com/Zeynahalill.png&w=140&h=140&fit=cover&mask=circle&output=png" width="70" height="70" alt="Zeyna Halil" title="Zeyna Halil — Project Lead">
+<img src="https://wsrv.nl/?url=github.com/Zeynahalill.png&w=120&h=120&fit=cover&mask=circle&output=png" width="55" height="55" alt="Zeyna Halil">
+<br>
+<sub><b>Zeyna</b></sub>
 </a>
+</td>
 
-<br>
-
-<a href="https://github.com/Zeynahalill">
-<b>Zeyna Halil</b>
-</a>
-
-<br>
-
-<img src="https://img.shields.io/badge/PROJECT_LEAD-FFCA30?style=flat-square&logo=github&logoColor=08080D">
-
-</p>
-
-<br>
-
-<p align="center">
-
+<td align="center" width="105">
 <a href="https://github.com/Ahmedrahhal">
-<img src="https://wsrv.nl/?url=github.com/Ahmedrahhal.png&w=120&h=120&fit=cover&mask=circle&output=png" width="60" height="60" alt="Ahmedrahhal" title="Ahmedrahhal">
+<img src="https://wsrv.nl/?url=github.com/Ahmedrahhal.png&w=120&h=120&fit=cover&mask=circle&output=png" width="55" height="55" alt="Ahmed Rahhal">
+<br>
+<sub><b>Ahmed</b></sub>
 </a>
+</td>
 
-&nbsp;&nbsp;
-
+<td align="center" width="105">
 <a href="https://github.com/yusufbassem7">
-<img src="https://wsrv.nl/?url=github.com/yusufbassem7.png&w=120&h=120&fit=cover&mask=circle&output=png" width="60" height="60" alt="yusufbassem7" title="yusufbassem7">
+<img src="https://wsrv.nl/?url=github.com/yusufbassem7.png&w=120&h=120&fit=cover&mask=circle&output=png" width="55" height="55" alt="Yusuf">
+<br>
+<sub><b>Yusuf</b></sub>
 </a>
+</td>
 
-&nbsp;&nbsp;
-
+<td align="center" width="105">
 <a href="https://github.com/rahim9turk-glitch">
-<img src="https://wsrv.nl/?url=github.com/rahim9turk-glitch.png&w=120&h=120&fit=cover&mask=circle&output=png" width="60" height="60" alt="rahim9turk-glitch" title="rahim9turk-glitch">
+<img src="https://wsrv.nl/?url=github.com/rahim9turk-glitch.png&w=120&h=120&fit=cover&mask=circle&output=png" width="55" height="55" alt="Abdurrahim">
+<br>
+<sub><b>Abdurrahim</b></sub>
 </a>
+</td>
 
-&nbsp;&nbsp;
-
+<td align="center" width="105">
 <a href="https://github.com/qusay-tahan">
-<img src="https://wsrv.nl/?url=github.com/qusay-tahan.png&w=120&h=120&fit=cover&mask=circle&output=png" width="60" height="60" alt="qusay-tahan" title="qusay-tahan">
+<img src="https://wsrv.nl/?url=github.com/qusay-tahan.png&w=120&h=120&fit=cover&mask=circle&output=png" width="55" height="55" alt="Qusay">
+<br>
+<sub><b>Qusay</b></sub>
 </a>
+</td>
 
-&nbsp;&nbsp;
-
+<td align="center" width="105">
 <a href="https://github.com/alesaralkateb-debug">
-<img src="https://wsrv.nl/?url=github.com/alesaralkateb-debug.png&w=120&h=120&fit=cover&mask=circle&output=png" width="60" height="60" alt="alesaralkateb-debug" title="alesaralkateb-debug">
+<img src="https://wsrv.nl/?url=github.com/alesaralkateb-debug.png&w=120&h=120&fit=cover&mask=circle&output=png" width="55" height="55" alt="Alesar">
+<br>
+<sub><b>Alesar</b></sub>
 </a>
+</td>
 
-</p>
-
-<p align="center">
-<sub>
-<a href="https://github.com/Ahmedrahhal">Ahmedrahhal</a>
-&nbsp; · &nbsp;
-<a href="https://github.com/yusufbassem7">yusufbassem7</a>
-&nbsp; · &nbsp;
-<a href="https://github.com/rahim9turk-glitch">rahim9turk-glitch</a>
-&nbsp; · &nbsp;
-<a href="https://github.com/qusay-tahan">qusay-tahan</a>
-&nbsp; · &nbsp;
-<a href="https://github.com/alesaralkateb-debug">alesaralkateb-debug</a>
-</sub>
-</p>
+</tr>
+</table>
 
 <br>
 
