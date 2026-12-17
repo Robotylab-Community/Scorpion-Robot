@@ -6,10 +6,10 @@
 
 <br><br>
 
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=3500&pause=1200&color=FFCA30&center=true&vCenter=true&width=850&height=65&lines=SCORPION+ROBOT;BIO-INSPIRED+ROBOTICS;INTELLIGENT+LOCOMOTION;COMPUTER+VISION+%26+AI;ROBOTYLAB+COMMUNITY" width="90%" alt="Scorpion Robot">
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=3200&pause=1200&color=FFCA30&center=true&vCenter=true&width=850&height=65&lines=SCORPION+ROBOT;BIO-INSPIRED+ROBOTICS;INTELLIGENT+LOCOMOTION;COMPUTER+VISION+%26+AI;ROBOTYLAB+COMMUNITY" width="90%" alt="Scorpion Robot">
 
 <p align="center">
-  <b>ROBOTICS &nbsp; / &nbsp; ARTIFICIAL INTELLIGENCE &nbsp; / &nbsp; SIMULATION</b>
+<b>ROBOTICS &nbsp; / &nbsp; ARTIFICIAL INTELLIGENCE &nbsp; / &nbsp; SIMULATION</b>
 </p>
 
 <img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-FFCA30?style=for-the-badge&labelColor=08080D">
@@ -49,7 +49,7 @@
 <br><br>
 
 <a href="./Documentation/scorpion-viewer.html?raw=true">
-<img src="https://img.shields.io/badge/◉_EXPLORE_360°_MODEL-FFCA30?style=for-the-badge&logo=html5&logoColor=08080D" height="40">
+<img src="https://img.shields.io/badge/EXPLORE_360°_MODEL-FFCA30?style=for-the-badge&logo=html5&logoColor=08080D" height="40">
 </a>
 
 <br><br>
@@ -62,14 +62,14 @@
 
 <br><br>
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+---
 
 <a name="overview"></a>
 
 <h2 align="center">◈ &nbsp; 01 &nbsp; / &nbsp; PROJECT OVERVIEW</h2>
 
 <p align="center">
-  <strong>Inspired by nature. Engineered through robotics.</strong>
+<strong>Inspired by nature. Engineered through robotics.</strong>
 </p>
 
 <p align="center">
@@ -80,41 +80,45 @@ and physics-based simulation.
 
 <p align="center">
 The project explores coordinated locomotion, environmental perception
-and intelligent robotic control through a modular engineering architecture.
+and intelligent robotic control through a modular software architecture.
 </p>
 
 <br>
 
 <table align="center">
 <tr>
-<td align="center" width="220">
+
+<td align="center" width="210">
 <h1>06</h1>
 <b>ARTICULATED LEGS</b>
 <br>
 <sub>Hexapod locomotion</sub>
 </td>
-<td align="center" width="220">
+
+<td align="center" width="210">
 <h1>02</h1>
 <b>MECHANICAL PINCERS</b>
 <br>
 <sub>Object manipulation</sub>
 </td>
-<td align="center" width="220">
+
+<td align="center" width="210">
 <h1>01</h1>
 <b>SEGMENTED TAIL</b>
 <br>
 <sub>Articulated structure</sub>
 </td>
+
 </tr>
 </table>
 
 <br>
 
-<img src="./Documentation/scorpion-systems.svg" width="100%" alt="Animated vision, tripod gait and telemetry">
+<img src="./Documentation/scorpion-systems.svg" width="100%" alt="Animated robotic systems">
 
 <br>
 
-<sub>CONCEPT VISUALIZATION &nbsp; / &nbsp; SIMULATED SIGNALS &nbsp; / &nbsp; DEVELOPMENT PREVIEW</sub>
+<sub>VISION TRACKING &nbsp; / &nbsp; TRIPOD GAIT &nbsp; / &nbsp; SIMULATED TELEMETRY</sub>
 
 <br><br>
 
@@ -142,11 +146,15 @@ and intelligent robotic control through a modular engineering architecture.
 </tr>
 <tr>
 <td align="center">Manipulation</td>
-<td align="center">Dual Pincers</td>
+<td align="center">Dual Mechanical Pincers</td>
 </tr>
 <tr>
-<td align="center">Planned Gait</td>
-<td align="center">Alternating Tripod</td>
+<td align="center">Tail Structure</td>
+<td align="center">Articulated Segments</td>
+</tr>
+<tr>
+<td align="center">Planned Walking Pattern</td>
+<td align="center">Alternating Tripod Gait</td>
 </tr>
 <tr>
 <td align="center">Simulation Environment</td>
@@ -170,7 +178,7 @@ and intelligent robotic control through a modular engineering architecture.
 
 <br>
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+---
 
 <a name="architecture"></a>
 
@@ -236,17 +244,15 @@ class D,F secondary
 
 <br><br>
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+---
 
 <a name="systems"></a>
 
 <h2 align="center">⚙ &nbsp; 03 &nbsp; / &nbsp; ROBOTIC SYSTEMS</h2>
 
-<p align="center">
-<sub>SELECT A MODULE TO EXPAND ITS TECHNICAL DETAILS</sub>
-</p>
+<sub>SELECT A MODULE TO EXPLORE ITS TECHNICAL DETAILS</sub>
 
-<br>
+<br><br>
 
 <details align="center">
 <summary><b>◉ &nbsp; 01 &nbsp; COMPUTER VISION & ARTIFICIAL INTELLIGENCE</b></summary>
@@ -258,8 +264,8 @@ class D,F secondary
 <h3>Visual Perception</h3>
 
 <p align="center">
-The perception system is designed to convert camera frames into structured
-information that can be used by the motion planning system.
+The perception system is designed to transform camera frames into structured
+information for robotic decision-making and motion planning.
 </p>
 
 <table align="center">
@@ -303,20 +309,21 @@ information that can be used by the motion planning system.
 }
 ```
 
-<p align="center">
-The following equation represents the horizontal displacement
-between the detected object and the image center.
-</p>
+<h3>Image Coordinate Analysis</h3>
 
 $$e_x = x_{target} - \frac{W}{2}$$
 
+$$e_y = y_{target} - \frac{H}{2}$$
+
 <p align="center">
-For a 640-pixel-wide image and a marker centered at x = 160,
-the horizontal displacement is −160 pixels.
+The horizontal and vertical offsets represent the displacement
+between the detected object and the image center.
 </p>
 
+<br>
+
 <a href="./AI/">
-<img src="https://img.shields.io/badge/EXPLORE_AI-FFCA30?style=for-the-badge&logo=python&logoColor=08080D">
+<img src="https://img.shields.io/badge/ARTIFICIAL_INTELLIGENCE-FFCA30?style=for-the-badge&logo=python&logoColor=08080D">
 </a>
 
 <a href="./ComputerVision/">
@@ -362,7 +369,7 @@ $$y=L_1\sin(\theta_1)+L_2\sin(\theta_1+\theta_2)$$
 
 <p align="center">
 These equations illustrate a simplified two-link section of a leg.
-The full model depends on the final joint geometry.
+The complete model depends on the final mechanical geometry.
 </p>
 
 <h3>Alternating Tripod Gait</h3>
@@ -390,8 +397,7 @@ The full model depends on the final joint geometry.
 
 <p align="center">
 Each tripod alternates between stance and swing phases.
-The supporting legs maintain contact with the ground while
-the opposite group advances.
+One group supports the body while the opposite group advances.
 </p>
 
 <a href="./Kinematics/">
@@ -592,7 +598,7 @@ obstacle avoidance and autonomous navigation.
 
 <br><br>
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+---
 
 <a name="technology"></a>
 
@@ -600,7 +606,7 @@ obstacle avoidance and autonomous navigation.
 
 <br>
 
-<img src="https://skillicons.dev/icons?i=python,cpp,opencv,pytorch,ros,flutter,dart,linux,git,github,vscode&perline=6" width="65%" alt="Technology Stack">
+<img src="https://skillicons.dev/icons?i=python,cpp,opencv,pytorch,ros,flutter,dart,linux,git,github,vscode&perline=6" width="60%" alt="Technology Stack">
 
 <br><br>
 
@@ -649,7 +655,7 @@ obstacle avoidance and autonomous navigation.
 
 <br><br>
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+---
 
 <a name="modules"></a>
 
@@ -662,6 +668,7 @@ obstacle avoidance and autonomous navigation.
 <th align="center">Subsystem</th>
 <th align="center">Repository Modules</th>
 </tr>
+
 <tr>
 <td align="center"><b>Perception</b></td>
 <td align="center">
@@ -670,6 +677,7 @@ obstacle avoidance and autonomous navigation.
 <a href="./Audio/">Audio</a>
 </td>
 </tr>
+
 <tr>
 <td align="center"><b>Locomotion</b></td>
 <td align="center">
@@ -677,6 +685,7 @@ obstacle avoidance and autonomous navigation.
 <a href="./MotionControl/">Motion Control</a>
 </td>
 </tr>
+
 <tr>
 <td align="center"><b>Simulation</b></td>
 <td align="center">
@@ -684,6 +693,7 @@ obstacle avoidance and autonomous navigation.
 <a href="./Hardware/">Hardware</a>
 </td>
 </tr>
+
 <tr>
 <td align="center"><b>Navigation</b></td>
 <td align="center">
@@ -692,6 +702,7 @@ obstacle avoidance and autonomous navigation.
 <a href="./MissionManager/">Mission Manager</a>
 </td>
 </tr>
+
 <tr>
 <td align="center"><b>Interface</b></td>
 <td align="center">
@@ -699,6 +710,7 @@ obstacle avoidance and autonomous navigation.
 <a href="./Communication/">Communication</a>
 </td>
 </tr>
+
 <tr>
 <td align="center"><b>Data Management</b></td>
 <td align="center">
@@ -707,6 +719,7 @@ obstacle avoidance and autonomous navigation.
 <a href="./Config/">Configuration</a>
 </td>
 </tr>
+
 <tr>
 <td align="center"><b>Development</b></td>
 <td align="center">
@@ -715,11 +728,12 @@ obstacle avoidance and autonomous navigation.
 <a href="./Documentation/">Documentation</a>
 </td>
 </tr>
+
 </table>
 
 <br><br>
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+---
 
 <a name="installation"></a>
 
@@ -784,7 +798,7 @@ Open a pull request with a technical description and testing results.
 
 <br><br>
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+---
 
 <a name="roadmap"></a>
 
@@ -800,133 +814,159 @@ Open a pull request with a technical description and testing results.
 <th align="center">Milestone</th>
 <th align="center">Stage</th>
 </tr>
+
 <tr>
 <td align="center">01</td>
 <td align="center">Project Architecture</td>
 <td align="center"><img src="https://img.shields.io/badge/ESTABLISHED-FFCA30?style=flat-square"></td>
 </tr>
+
 <tr>
 <td align="center">02</td>
 <td align="center">Mechanical Design</td>
 <td align="center"><img src="https://img.shields.io/badge/INITIAL_DESIGN-FFCA30?style=flat-square"></td>
 </tr>
+
 <tr>
 <td align="center">03</td>
 <td align="center">Control Dashboard</td>
 <td align="center"><img src="https://img.shields.io/badge/PROTOTYPE-FFCA30?style=flat-square"></td>
 </tr>
+
 <tr>
 <td align="center">04</td>
 <td align="center">AI and Kinematics</td>
 <td align="center"><img src="https://img.shields.io/badge/PLANNED-17181E?style=flat-square"></td>
 </tr>
+
 <tr>
 <td align="center">05</td>
 <td align="center">Gazebo Integration</td>
 <td align="center"><img src="https://img.shields.io/badge/PLANNED-17181E?style=flat-square"></td>
 </tr>
+
 <tr>
 <td align="center">06</td>
 <td align="center">Hardware Assembly</td>
 <td align="center"><img src="https://img.shields.io/badge/PLANNED-17181E?style=flat-square"></td>
 </tr>
+
 <tr>
 <td align="center">07</td>
 <td align="center">Autonomous Navigation</td>
 <td align="center"><img src="https://img.shields.io/badge/PLANNED-17181E?style=flat-square"></td>
 </tr>
+
 </table>
 
 <br><br>
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+---
 
 <a name="team"></a>
 
 <h2 align="center">◈ &nbsp; 08 &nbsp; / &nbsp; PROJECT TEAM</h2>
 
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=600&size=22&duration=3500&pause=1500&color=FFCA30&center=true&vCenter=true&width=700&lines=ROBOTYLAB+COMMUNITY;MEET+THE+ENGINEERING+TEAM" width="90%">
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=600&size=19&duration=3500&pause=1500&color=FFCA30&center=true&vCenter=true&width=650&lines=ROBOTYLAB+COMMUNITY;MEET+THE+ENGINEERING+TEAM" width="80%">
 
 <br><br>
 
-<table align="center">
-<tr>
+<p align="center">
 
-<td align="center" width="170">
-<a href="https://github.com/Ahmedrahhal">
-<img src="https://github.com/Ahmedrahhal.png?size=180" width="100" alt="Ahmedrahhal">
-<br><br>
-<b>Ahmedrahhal</b>
+<a href="https://github.com/Zeynahalill">
+<img src="https://wsrv.nl/?url=github.com/Zeynahalill.png&w=140&h=140&fit=cover&mask=circle&output=png" width="70" height="70" alt="Zeyna Halil" title="Zeyna Halil — Project Lead">
 </a>
-</td>
-
-<td align="center" width="170">
-<a href="https://github.com/yusufbassem7">
-<img src="https://github.com/yusufbassem7.png?size=180" width="100" alt="yusufbassem7">
-<br><br>
-<b>yusufbassem7</b>
-</a>
-</td>
-
-<td align="center" width="170">
-<a href="https://github.com/rahim9turk-glitch">
-<img src="https://github.com/rahim9turk-glitch.png?size=180" width="100" alt="rahim9turk-glitch">
-<br><br>
-<b>rahim9turk-glitch</b>
-</a>
-</td>
-
-</tr>
-</table>
-
-<table align="center">
-<tr>
-
-<td align="center" width="170">
-<a href="https://github.com/qusay-tahan">
-<img src="https://github.com/qusay-tahan.png?size=180" width="100" alt="qusay-tahan">
-<br><br>
-<b>qusay-tahan</b>
-</a>
-</td>
-
-<td align="center" width="170">
-<a href="https://github.com/alesaralkateb-debug">
-<img src="https://github.com/alesaralkateb-debug.png?size=180" width="100" alt="alesaralkateb-debug">
-<br><br>
-<b>alesaralkateb-debug</b>
-</a>
-</td>
-
-</tr>
-</table>
 
 <br>
 
-<p align="center">
-<b>ROBOTICS &nbsp; • &nbsp; SOFTWARE &nbsp; • &nbsp; ELECTRONICS &nbsp; • &nbsp; MECHANICAL ENGINEERING</b>
+<a href="https://github.com/Zeynahalill">
+<b>Zeyna Halil</b>
+</a>
+
+<br>
+
+<img src="https://img.shields.io/badge/PROJECT_LEAD-FFCA30?style=flat-square&logo=github&logoColor=08080D">
+
 </p>
 
 <br>
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+<p align="center">
+
+<a href="https://github.com/Ahmedrahhal">
+<img src="https://wsrv.nl/?url=github.com/Ahmedrahhal.png&w=120&h=120&fit=cover&mask=circle&output=png" width="60" height="60" alt="Ahmedrahhal" title="Ahmedrahhal">
+</a>
+
+&nbsp;&nbsp;
+
+<a href="https://github.com/yusufbassem7">
+<img src="https://wsrv.nl/?url=github.com/yusufbassem7.png&w=120&h=120&fit=cover&mask=circle&output=png" width="60" height="60" alt="yusufbassem7" title="yusufbassem7">
+</a>
+
+&nbsp;&nbsp;
+
+<a href="https://github.com/rahim9turk-glitch">
+<img src="https://wsrv.nl/?url=github.com/rahim9turk-glitch.png&w=120&h=120&fit=cover&mask=circle&output=png" width="60" height="60" alt="rahim9turk-glitch" title="rahim9turk-glitch">
+</a>
+
+&nbsp;&nbsp;
+
+<a href="https://github.com/qusay-tahan">
+<img src="https://wsrv.nl/?url=github.com/qusay-tahan.png&w=120&h=120&fit=cover&mask=circle&output=png" width="60" height="60" alt="qusay-tahan" title="qusay-tahan">
+</a>
+
+&nbsp;&nbsp;
+
+<a href="https://github.com/alesaralkateb-debug">
+<img src="https://wsrv.nl/?url=github.com/alesaralkateb-debug.png&w=120&h=120&fit=cover&mask=circle&output=png" width="60" height="60" alt="alesaralkateb-debug" title="alesaralkateb-debug">
+</a>
+
+</p>
+
+<p align="center">
+<sub>
+<a href="https://github.com/Ahmedrahhal">Ahmedrahhal</a>
+&nbsp; · &nbsp;
+<a href="https://github.com/yusufbassem7">yusufbassem7</a>
+&nbsp; · &nbsp;
+<a href="https://github.com/rahim9turk-glitch">rahim9turk-glitch</a>
+&nbsp; · &nbsp;
+<a href="https://github.com/qusay-tahan">qusay-tahan</a>
+&nbsp; · &nbsp;
+<a href="https://github.com/alesaralkateb-debug">alesaralkateb-debug</a>
+</sub>
+</p>
+
+<br>
+
+<sub>ROBOTICS &nbsp; • &nbsp; SOFTWARE &nbsp; • &nbsp; ELECTRONICS &nbsp; • &nbsp; MECHANICAL ENGINEERING</sub>
+
+<br><br>
+
+---
 
 <h2 align="center">◉ &nbsp; PROJECT ACTIVITY</h2>
 
 <p align="center">
 
+<a href="https://github.com/Robotylab-Community/Scorpion-Robot/commits/main">
 <img src="https://img.shields.io/github/last-commit/Robotylab-Community/Scorpion-Robot?style=for-the-badge&color=FFCA30&labelColor=08080D&logo=github&logoColor=FFCA30">
+</a>
 
+<a href="https://github.com/Robotylab-Community/Scorpion-Robot/graphs/contributors">
 <img src="https://img.shields.io/github/contributors/Robotylab-Community/Scorpion-Robot?style=for-the-badge&color=FFCA30&labelColor=08080D&logo=github&logoColor=FFCA30">
+</a>
 
+<a href="https://github.com/Robotylab-Community/Scorpion-Robot/issues">
 <img src="https://img.shields.io/github/issues/Robotylab-Community/Scorpion-Robot?style=for-the-badge&color=FFCA30&labelColor=08080D&logo=github&logoColor=FFCA30">
+</a>
 
 </p>
 
 <br>
 
 <a href="https://github.com/Robotylab-Community">
-<img src="https://img.shields.io/badge/ROBOTYLAB_COMMUNITY-FFCA30?style=for-the-badge&logo=github&logoColor=08080D" height="38">
+<img src="https://img.shields.io/badge/ROBOTYLAB_COMMUNITY-FFCA30?style=for-the-badge&logo=github&logoColor=08080D" height="36">
 </a>
 
 <br><br>
@@ -938,5 +978,17 @@ Open a pull request with a technical description and testing results.
 <a href="#top">
 <img src="https://img.shields.io/badge/↑_BACK_TO_TOP-08080D?style=for-the-badge">
 </a>
+
+<br><br>
+
+---
+
+<br>
+
+<a href="https://hits.sh/github.com/Robotylab-Community/Scorpion-Robot/">
+<img src="https://hits.sh/github.com/Robotylab-Community/Scorpion-Robot.svg?style=for-the-badge&label=PROJECT%20VIEWS&color=FFCA30&labelColor=08080D" alt="Project Views">
+</a>
+
+<br><br>
 
 </div>
