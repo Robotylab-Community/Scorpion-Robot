@@ -1,0 +1,10 @@
+# 1. Sprint İlerleme Takip Tablosu
+
+**Sprint Amacı:** Robotun temel yazılım ve dokümantasyon altyapısının ayrı modüller halinde kurulması.
+
+| Ekip Üyesi | Sorumluluk Alanı | 1. Sprint Hedefi | Teslim Klasörü | Durum |
+| :--- | :--- | :--- | :--- | :---: |
+| **Zeyna** | AI / Görüntü İşleme | Kamera görüntüsü alma, nesne tespiti ve hedef veri çıktısı | `AI/` | Devam Ediyor |
+| **Ahmet** | Kinematik | Tek bacak Forward/Inverse Kinematics modeli ve joint limitleri | `Kinematics/` | Devam Ediyor |
+| **Yusuf** | Gazebo Simülasyon | URDF/Xacro altyapısı ve tek bacak Gazebo joint testleri | `Gazebo/` | Devam Ediyor |
+| **Abdurrahim** | Teknik Dokümantasyon | Parça listesi, sistem akışı, teknik notlar ve klasör düzeni | `Documentation/` | Tamamlanıyor |

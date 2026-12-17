@@ -1,0 +1,15 @@
+# Akrep Robot Projesi - Sistem Mimarisi ve Veri Akışı
+
+## 1. Genel Sistem Akış Şeması
+Robotun algılamadan harekete kadar olan temel yazılım mimarisi aşağıdaki sırayla çalışmaktadır:
+
+```mermaid
+graph TD
+    A[KAMERA] --> B[GÖRÜNTÜ İŞLEME]
+    B --> C[AI / DETECTION]
+    C --> D[HEDEF BİLGİSİ]
+    D --> E[HAREKET PLANLAMA]
+    E --> F[KİNEMATİK]
+    F --> G[JOINT AÇILARI]
+    G --> H[SERVO KONTROL]
+    H --> I[ROBOT]

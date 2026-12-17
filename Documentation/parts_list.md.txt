@@ -1,0 +1,19 @@
+# Akrep Robot Projesi - Parça Listesi ve Görev Tanımları
+
+## 1. Malzeme ve Parça Listesi (BOM)
+*Not: Mekanik ekipten gelen nihai ölçülere göre adetler güncellenecektir.*
+
+| Parça | Adet | Görevi | Sorumlu Alan |
+| :--- | :---: | :--- | :--- |
+| **Servo Motor** | Belirlenecek (Örn: 18) | Bacak eklemlerinin (Coxa, Femur, Tibia) açısal hareketini sağlamak | Mekanik / Yazılım |
+| **Kamera** | 1 | Çevreden görüntü almak ve AI sistemine anlık veri sağlamak | AI |
+| **Gövde (Base Link)** | 1 | Tüm elektronik bileşenleri ve bacakları taşıyan ana şasi | Mekanik |
+| **Bacak Parçaları** | 6 Takım | Coxa, Femur ve Tibia bağlantıları ile yürüme mekanizmasını oluşturmak | Mekanik |
+| **Ana İşlemci / SBC** | 1 | AI, görüntü işleme, kinematik ve kontrol yazılımlarını çalıştırmak | Yazılım |
+| **Güç Kaynağı / Batarya** | 1 | Servo motorlara ve işlemciye gerekli enerjiyi sağlamak | Elektronik |
+
+## 2. Parçaların Sistem İçindeki Görevleri
+* **Kamera:** Robotun çevresini algılamasını sağlar; yakaladığı görüntü karelerini OpenCV ve AI modeline aktarır.
+* **Servo Motor:** Kinematik hesaplamalar sonucunda üretilen hedef açılara göre bacak eklemlerini fiziksel olarak hareket ettirir.
+* **Ana İşlemci (SBC):** Görüntü işleme, hedef tespiti, hareket planlama ve ters kinematik hesaplamalarını yürüten merkezi birimdir.
+* **Gövde ve Bacak Parçaları:** Robotun mekanik dengesini ve 6 bacaklı hareket kabiliyetini sağlayan yapısal bileşenlerdir.

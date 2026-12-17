@@ -1,0 +1,27 @@
+---
+
+#### 3. ملف `technical_notes.md` (سجل الملاحظات التقنية)
+```markdown
+# Teknik Çalışma ve Sorun Çözüm Kayıtları
+
+*Ekip üyeleri tarafından yapılan her teknik çalışma ve karşılaşılan sorunlar aşağıdaki şablona göre kayıt altına alınmaktadır.*
+
+---
+
+### Kayıt #1
+* **Tarih:** 04.12.2026
+* **Kişi:** Abdurrahim
+* **Yapılan Çalışma:** Proje klasör yapısının oluşturulması, sistem akış şemasının çizilmesi ve parça listesi taslağının hazırlanması.
+* **Karşılaşılan Sorun:** Mekanik ekipten nihai servo motor ve bacak parça adetleri henüz teslim alınmadı.
+* **Çözüm:** Tabloda ilgili alanlar taslak olarak işaretlendi; mekanik tasarımdan gelen verilere göre güncellenecek.
+* **Sonraki Adım:** Ekip üyelerinin (Zeyna, Ahmet, Yusuf) 1. Sprint ilerleme notlarının toplanması.
+
+---
+
+### Kayıt #2 (Şablon)
+* **Tarih:** GG.AA.YYYY
+* **Kişi:** [Zeyna / Ahmet / Yusuf]
+* **Yapılan Çalışma:** 
+* **Karşılaşılan Sorun:** 
+* **Çözüm:** 
+* **Sonraki Adım:**
